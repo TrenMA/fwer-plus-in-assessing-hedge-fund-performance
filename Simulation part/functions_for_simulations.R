@@ -1,12 +1,12 @@
 GenerateBootsIndex <- function(n,q){
   ID <- c()
   i <- 1
-  ID[i] <- sample(x = 1:n,size = 1,replace = FALSE)
+  ID[i] <- sample(x = 1:n,size = 1)
   i <- i+1
   while (i <= n) {
     U <- runif(n = 1,min = 0,max = 1)
     if (U < q) {
-      ID[i] <- sample(x = 1:n,size = 1,replace = FALSE)
+      ID[i] <- sample(x = 1:n,size = 1,replace = TRUE)
     }else{
       ID[i] <- ID[i-1] + 1
       if (ID[i] > n) {
